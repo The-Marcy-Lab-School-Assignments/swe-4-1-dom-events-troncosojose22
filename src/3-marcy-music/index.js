@@ -34,6 +34,7 @@ const playlists = [
 // Add your code here...
 
 const playlistGrid = document.querySelector('#playlists-grid');
+const playingNow = document.querySelector('#now-playing-title');
 
 playlists.forEach((playlist) => {
   const playlistLi = document.createElement('li');
@@ -53,6 +54,7 @@ playlists.forEach((playlist) => {
 
 playlistGrid.addEventListener('click', (event) => {
   const clickedLi = event.target.closest('li');
+  playingNow.textContent = clickedLi.dataset.title;
 
   const highlightedLi = document.querySelector('[data-highlighted="true"]');
 
@@ -63,3 +65,4 @@ playlistGrid.addEventListener('click', (event) => {
   clickedLi.dataset.highlighted = 'true';
   clickedLi.classList.toggle('selected');
 })
+
