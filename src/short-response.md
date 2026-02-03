@@ -26,7 +26,7 @@ Examine the HTML code below:
 In the `index.js` file, they have the code:
 
 ```js
-document.querySelector('#my-button').style.color = 'red';
+document.querySelector("#my-button").style.color = "red";
 ```
 
 But an error is thrown.
@@ -37,12 +37,18 @@ But an error is thrown.
 
 **Your Answer:**
 
+1. The error thrown is '**Uncaught TypeError** cannot read properties of null (reading 'style)'.
+
+2. This error occurs we placed our `<script>` **tag** before our `<body>`, which means the **body** won't be loaded when the `<script>` tries to run.
+
+3. In order to fix this the `<script>` tag has to be placed at the bottom of our `<body>`.
+
 ## Question 2: event.target vs event.currentTarget
 
 Consider this HTML:
 
 ```html
-<div id='button-container'>
+<div id="button-container">
   <button>Click Me</button>
 </div>
 ```
@@ -50,8 +56,8 @@ Consider this HTML:
 And this JavaScript:
 
 ```js
-const div = document.querySelector('#button-container');
-div.addEventListener('click', (event) => {
+const div = document.querySelector("#button-container");
+div.addEventListener("click", (event) => {
   console.log(event.target);
   console.log(event.currentTarget);
 });
@@ -61,16 +67,18 @@ When a user clicks the button, both `event.target` and `event.currentTarget` are
 
 **Your Answer:**
 
+In this scenario `event.currentTarget` represents the **element** in which the **event listener** has been placed, which would be `<div id="button-container'>`, and `event.target` represents the element that triggered the event, which can be different from the current target. In this scenario if the element clicked was the `<button>`, it would become the `event.target` but the `event.currentTarget` would be the container in which the event listener was placed.
+
 ## Question 3: Creating Elements Dynamically
 
 Look at the JavaScript code below that is attempting to create a product card dynamically and add it to the body.
 
 ```js
 const product = {
-  name: 'iPhone 17',
+  name: "iPhone 17",
   price: 1099.99,
-  img: './images/iphone17.png'
-}
+  img: "./images/iphone17.png",
+};
 
 /* Desired structure: 
 <div>
@@ -80,10 +88,10 @@ const product = {
 </div>
 */
 
-const productCard = document.createElement('div');
-const productImage = document.createElement('img');
-const productName = document.createElement('h3');
-const productPrice = document.createElement('p');
+const productCard = document.createElement("div");
+const productImage = document.createElement("img");
+const productName = document.createElement("h3");
+const productPrice = document.createElement("p");
 
 productImage.src = product.img;
 productName.textContent = product.name;
@@ -96,6 +104,7 @@ However, when the page loads and the code is executed, the user isn't able to se
 
 **Your Answer:**
 
+Even though the elements `<img>, <h3>, <p>` are being created, they are not being **appended** to the `<div>` element. To fix this we would append them like this: `productCard.append(productImage, productName, productPrice)`, and then append this `<div>` to the `<body>`.
 
 ## Question 4: Event Delegation and event.target.closest()
 
@@ -104,16 +113,16 @@ Consider this HTML:
 ```html
 <ul id="todo-list">
   <li id="todo-1">
-    <p class='description'>Walk the dog</p>
-    <p class='is-complete'>✅</p>
+    <p class="description">Walk the dog</p>
+    <p class="is-complete">✅</p>
   </li>
   <li id="todo-2">
-    <p class='description'>Take out the trash</p>
-    <p class='is-complete'>❌</p>
+    <p class="description">Take out the trash</p>
+    <p class="is-complete">❌</p>
   </li>
   <li id="todo-3">
-    <p class='description'>Wash the dishes</p>
-    <p class='is-complete'>❌</p>
+    <p class="description">Wash the dishes</p>
+    <p class="is-complete">❌</p>
   </li>
 </ul>
 ```
@@ -121,13 +130,13 @@ Consider this HTML:
 And this JavaScript:
 
 ```js
-const todoList = document.querySelector('#todo-list');
-todoList.addEventListener('click', (event) => {
-  const clickedLi = event.target.closest('li');
+const todoList = document.querySelector("#todo-list");
+todoList.addEventListener("click", (event) => {
+  const clickedLi = event.target.closest("li");
 
   if (!clickedLi) return;
 
-  clickedLi.querySelector('.is-complete').textContent = "✅";
+  clickedLi.querySelector(".is-complete").textContent = "✅";
 });
 ```
 
@@ -135,6 +144,10 @@ todoList.addEventListener('click', (event) => {
 2. Explain what the `event.target.closest('li')` method does and why it is essential to this approach.
 
 **Your Answer:**
+
+1. The name for this approach is **event delegation**, an alternative would be to create an **event listener** for each individual **list item**, but this would less efficient because the number of event listeners grows linearly with the number of list items, which ultimately creates more event listeners than needed and can impact performance.
+
+2. Since `event.target` holds the **element** that was clicked, and this element can be anything inside the `<ul>`, included the elements inside the `<li>`, adding `.closest('li)` to it, targets the closet `<li>` to the actual element that was clicked. If we didn't do this, when we **query** for the `.is-complete` class, we might not find it since we could be looking at the wrong element.
 
 ## Question 5: NodeList
 
@@ -144,3 +157,7 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
 **Your Answer:**
+
+1. The difference between both methods is that `querySelector()` only returns the first **HTML** element that matches the **CSS selector** given as an argument, while `querySelectorAll()` returns a `NodeList` of all the elements that match said CSS selector.
+
+2. The difference between a `NodeList` and an **array**, is that a `NodeList` is a collection of **nodes** which are their own abstract class, while an array is a collection of **elements**, which are not limited to a single data type. it is important to know this difference because most **Higher Order Array Methods** can not be used on a `NodeList`.
